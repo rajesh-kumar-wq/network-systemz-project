@@ -1,0 +1,32 @@
+{% extends 'adminpanel/base.html' %}
+{% block title %}Vendor Requests{% endblock %}
+{% block heading %}Vendor Requests{% endblock %}
+{% block subheading %}Approve request to create vendor login and send credentials by email{% endblock %}
+{% block content %}
+<div class="filters">
+  <a href="?status=PENDING">Pending</a><a href="?status=APPROVED">Approved</a><a href="?status=REJECTED">Rejected</a><a href="?status=ALL">All</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Shop</th><th>Owner</th><th>Contact</th><th>Address</th><th>GST</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for item in requests %}
+<tr>
+  <td><strong>{{ item.shop_name }}</strong><br><small>{{ item.created_at }}</small></td>
+  <td>{{ item.owner_name }}</td>
+  <td>{{ item.email }}<br>{{ item.phone }}</td>
+  <td>{{ item.business_address }}<br>{{ item.city }}, {{ item.state }} - {{ item.pincode }}</td>
+  <td>{{ item.gst_number|default:'-' }}</td>
+  <td><span class="badge {{ item.status|lower }}">{{ item.status }}</span></td>
+  <td class="actions">
+    {% if item.status == 'PENDING' %}
+      <form method="post" action="{% url 'adminpanel:approve_vendor_request' item.id %}">{% csrf_token %}<button class="approve">Approve</button></form>
+      <form method="post" action="{% url 'adminpanel:reject_vendor_request' item.id %}">{% csrf_token %}<button class="reject">Reject</button></form>
+    {% else %}-{% endif %}
+  </td>
+</tr>
+{% empty %}<tr><td colspan="7">No vendor requests found.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

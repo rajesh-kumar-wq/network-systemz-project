@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'adminpanel/admin.css' %}">
+</head>
+<body class="login-body">
+  <form method="post" class="login-card">
+    {% csrf_token %}
+    <h1>Admin Login</h1>
+    <p>Login with your Django superuser/staff account.</p>
+    {% if messages %}{% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+    <label>Username</label>
+    <input type="text" name="username" required placeholder="admin username">
+    <label>Password</label>
+    <input type="password" name="password" required placeholder="password">
+    <button type="submit">Login</button>
+    <p class="forgot-link"><a href="{% url 'adminpanel:forgot_password' %}">Forgot password?</a></p>
+  </form>
+</body>
+</html>
